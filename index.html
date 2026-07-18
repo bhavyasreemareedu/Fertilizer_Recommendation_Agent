@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fertilizer Recommendation Agent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>🌱 Fertilizer Recommendation Agent</h1>
+
+<form action="/predict" method="POST">
+
+    <label>Temperature:</label>
+    <input type="number" step="any" name="temperature" required>
+
+    <label>Humidity:</label>
+    <input type="number" step="any" name="humidity" required>
+
+    <label>Moisture:</label>
+    <input type="number" step="any" name="moisture" required>
+
+    <label>Soil Type:</label>
+    <select name="soil">
+        <option>Loamy</option>
+        <option>Sandy</option>
+        <option>Clayey</option>
+    </select>
+
+    <label>Crop Type:</label>
+    <input type="text" name="crop" required>
+
+    <button type="submit">Recommend Fertilizer</button>
+
+</form>
+
+{% if fertilizer %}
+<hr>
+
+<h2>Recommended Fertilizer: {{fertilizer}}</h2>
+
+<h3>Application Schedule</h3>
+<ul>
+    <li>Day 1 : 50%</li>
+    <li>Day 15 : 30%</li>
+    <li>Day 30 : 20%</li>
+</ul>
+
+{% endif %}
+
+</body>
+</html>
